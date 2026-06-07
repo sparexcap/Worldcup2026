@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060810;
+  --bg2: #0b0f1a;
+  --bg3: #111827;
+  --card: #0f1623;
+  --card2: #151e2e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --green: #10b981;
+  --green2: #34d399;
+  --red: #ef4444;
+  --live: #22c55e;
+  --white: #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+
+/* ---- INTRO ---- */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.intro-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, #0a1f0a 0%, #000 70%);
+}
+.intro-field-lines{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 35% at 50% 50%, rgba(16,185,129,0.08) 0%, transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 79px, rgba(16,185,129,0.04) 79px, rgba(16,185,129,0.04) 80px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 79px, rgba(16,185,129,0.04) 79px, rgba(16,185,129,0.04) 80px);
+}
+.intro-circle{
+  position:absolute;
+  width:500px;height:500px;
+  border-radius:50%;
+  border:1px solid rgba(16,185,129,0.15);
+  animation:intro-expand 1.5s ease-out both;
+}
+.intro-circle:nth-child(2){width:700px;height:700px;border-color:rgba(16,185,129,0.08);animation-delay:0.2s;}
+.intro-circle:nth-child(3){width:900px;height:900px;border-color:rgba(16,185,129,0.05);animation-delay:0.4s;}
+@keyframes intro-expand{from{opacity:0;transform:scale(0.3);}to{opacity:1;transform:scale(1);}}
+
+.intro-ball{
+  font-size:5rem;
+  animation:intro-ball-in 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 0 30px rgba(16,185,129,0.6));
+}
+@keyframes intro-ball-in{
+  from{opacity:0;transform:scale(0) rotate(-180deg);}
+  to{opacity:1;transform:scale(1) rotate(0deg);}
+}
+
+.intro-title{
+  position:relative;z-index:2;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,15vw,8rem);
+  line-height:0.9;
+  text-align:center;
+  margin-top:0.5rem;
+  animation:intro-title-in 0.8s ease 0.7s both;
+}
+.intro-title .line1{color:var(--white);}
+.intro-title .line2{color:var(--green2);}
+.intro-title .line3{color:var(--accent2);}
+@keyframes intro-title-in{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.intro-sub{
+  position:relative;z-index:2;
+  font-size:0.8rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--muted2);margin-top:0.75rem;
+  animation:intro-title-in 0.8s ease 1s both;
+}
+
+.intro-hosts{
+  position:relative;z-index:2;
+  display:flex;gap:1.5rem;margin-top:2rem;
+  animation:intro-title-in 0.8s ease 1.2s both;
+}
+.intro-host{
+  font-size:2rem;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+
+.intro-bar{
+  position:absolute;bottom:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--accent));
+  animation:intro-bar 2.5s ease 0.5s both;
+  z-index:2;
+}
+@keyframes intro-bar{from{width:0;}to{width:100%;}}
+
+.intro-skip{
+  position:absolute;bottom:2rem;right:2rem;z-index:3;
+  background:rgba(255,255,255,0.08);border:1px solid var(--border2);
+  color:var(--muted2);font-family:'Outfit',sans-serif;font-size:0.75rem;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:8px 18px;border-radius:20px;cursor:pointer;
+  transition:all 0.2s;
+}
+.intro-skip:hover{background:rgba(255,255,255,0.15);color:var(--text);}
+
+/* ---- SITE ---- */
+#site{display:none;opacity:0;transition:opacity 0.6s;}
+#site.visible{display:block;opacity:1;}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse 100% 80% at 50% 0%, #061a10 0%, var(--bg) 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(16,185,129,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,185,129,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-spotlight{
+  position:absolute;
+  width:800px;height:800px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.06) 0%,transparent 70%);
+  top:-200px;left:50%;transform:translateX(-50%);
+  animation:spotlight 6s ease-in-out infinite;
+}
+@keyframes spotlight{0%,100%{opacity:0.5;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.15);}}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);
+  border-radius:50px;padding:6px 18px;
+  font-size:0.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green2);
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.7s ease both;
+}
+
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,15vw,10rem);
+  line-height:0.85;letter-spacing:2px;
+  animation:fadeUp 0.7s ease 0.15s both;
+}
+.hero-title .t1{color:var(--white);}
+.hero-title .t2{
+  background:linear-gradient(135deg,var(--green2),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .t3{color:var(--white);}
+.hero-title .t4{color:var(--accent2);}
+
+.hero-tagline{
+  font-size:0.85rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--muted2);margin-top:0.75rem;
+  animation:fadeUp 0.7s ease 0.3s both;
+}
+
+.hero-stats{
+  display:flex;gap:2.5rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s ease 0.45s both;
+}
+.hero-stat{}
+.hero-stat-n{
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;
+  background:linear-gradient(135deg,var(--green2),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-stat-l{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+.countdown-wrap{margin-top:2.5rem;animation:fadeUp 0.7s ease 0.6s both;}
+.countdown-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:10px;}
+.countdown-row{display:flex;gap:10px;justify-content:center;}
+.cd-box{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:10px;padding:12px 16px;min-width:68px;text-align:center;
+}
+.cd-n{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:var(--white);}
+.cd-u{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+
+.scroll-cue{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:2;text-align:center;color:var(--muted);
+  animation:bounce-y 2s infinite;
+}
+.scroll-cue-arrow{font-size:1.2rem;color:var(--green2);display:block;margin-top:4px;}
+.scroll-cue-text{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;}
+@keyframes bounce-y{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:500;
+  background:rgba(6,8,16,0.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 1rem;
+  display:flex;align-items:center;gap:1rem;height:54px;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--green2),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{
+  background:none;border:none;
+  color:var(--muted2);font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;
+  letter-spacing:0.5px;padding:6px 13px;border-radius:6px;cursor:pointer;
+  white-space:nowrap;transition:all 0.2s;
+}
+.nav-tab:hover{color:var(--text);background:rgba(255,255,255,0.05);}
+.nav-tab.active{color:var(--white);background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.25);}
+
+.nav-search{position:relative;flex-shrink:0;}
+.search-input{
+  background:var(--bg3);border:1px solid var(--border);border-radius:20px;
+  padding:6px 14px 6px 32px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.78rem;
+  width:150px;outline:none;transition:all 0.3s;
+}
+.search-input::placeholder{color:var(--muted);}
+.search-input:focus{border-color:rgba(59,130,246,0.5);width:190px;background:var(--card2);}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:0.75rem;color:var(--muted);}
+
+/* MAIN */
+.main{max-width:1200px;margin:0 auto;padding:2rem 1rem 5rem;}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.sec-hd-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px;color:var(--white);}
+.sec-hd-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.sec-hd-count{
+  font-size:0.7rem;color:var(--muted2);letter-spacing:1px;
+  background:var(--card);padding:3px 10px;border-radius:20px;border:1px solid var(--border);
+}
+
+/* STAGE PILLS */
+.stage-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.stage-pill{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted2);font-size:0.73rem;font-weight:500;
+  padding:5px 14px;border-radius:20px;cursor:pointer;transition:all 0.2s;
+}
+.stage-pill:hover{color:var(--text);border-color:var(--border2);}
+.stage-pill.active{color:var(--white);border-color:var(--accent);background:rgba(59,130,246,0.12);}
+
+/* DAY */
+.day-sec{margin-bottom:2.5rem;}
+.day-hd{
+  display:flex;align-items:center;gap:1rem;
+  padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:1rem;
+}
+.day-num{
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;
+  color:var(--accent2);line-height:1;min-width:55px;text-align:center;
+}
+.day-info{flex:1;}
+.day-name{font-size:1rem;font-weight:600;color:var(--white);}
+.day-stage{font-size:0.72rem;color:var(--muted2);margin-top:2px;}
+.day-count{
+  font-size:0.72rem;color:var(--muted2);
+  background:var(--card);border:1px solid var(--border);
+  padding:4px 12px;border-radius:6px;white-space:nowrap;
+}
+
+/* GRID */
+.matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;}
+
+/* MATCH CARD */
+.match-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:14px 16px;cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  position:relative;overflow:hidden;
+}
+.match-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.match-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(59,130,246,0.35);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4),0 0 0 1px rgba(59,130,246,0.1);
+}
+.match-card.fav{border-color:rgba(16,185,129,0.3);background:linear-gradient(135deg,rgba(16,185,129,0.05),var(--card));}
+.match-card.past{opacity:0.5;}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.group-pill{
+  font-size:0.62rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  padding:2px 8px;border-radius:4px;
+}
+.group-pill.gp{color:var(--accent2);background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);}
+.group-pill.ko{color:var(--red);background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);}
+.group-pill.fin{color:#fbbf24;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25);}
+
+.card-actions{display:flex;align-items:center;gap:6px;}
+.live-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);
+  color:var(--live);font-size:0.6rem;font-weight:700;letter-spacing:2px;
+  padding:2px 7px;border-radius:4px;
+}
+.live-dot{width:5px;height:5px;background:var(--live);border-radius:50%;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.fav-btn{background:none;border:none;font-size:0.9rem;cursor:pointer;opacity:0.35;transition:all 0.2s;line-height:1;}
+.fav-btn:hover{opacity:0.75;transform:scale(1.2);}
+.fav-btn.on{opacity:1;}
+
+/* TEAMS */
+.teams-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.team{flex:1;display:flex;align-items:center;gap:7px;}
+.team.away{flex-direction:row-reverse;text-align:right;}
+.team-flag{font-size:1.5rem;line-height:1;flex-shrink:0;}
+.team-name{font-size:0.9rem;font-weight:600;color:var(--white);line-height:1.2;}
+.vs{
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--muted);
+  flex-shrink:0;padding:0 4px;
+}
+
+/* SCORE */
+.score-row{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:6px 0;
+}
+.score-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);line-height:1;}
+.score-sep{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--muted);}
+
+/* TIME ROW */
+.card-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:10px;border-top:1px solid var(--border);
+}
+.ist-wrap{}
+.ist-time{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--green2);line-height:1;}
+.ist-lbl{font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.venue-wrap{text-align:right;font-size:0.68rem;color:var(--muted2);line-height:1.4;max-width:160px;}
+.venue-wrap strong{color:var(--text);display:block;font-size:0.7rem;}
+
+/* SQUAD MODAL */
+.modal-overlay{
+  position:fixed;inset:0;z-index:800;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:20px;
+  width:100%;max-width:700px;max-height:90vh;overflow-y:auto;
+  transform:translateY(20px);transition:transform 0.3s;
+}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-track{background:transparent;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+.modal-header{
+  position:sticky;top:0;background:var(--bg2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--border);z-index:1;
+}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--white);}
+.modal-close{
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  color:var(--muted2);font-size:1.1rem;width:34px;height:34px;
+  border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.12);color:var(--white);}
+
+.modal-match-info{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  padding:20px;background:linear-gradient(135deg,rgba(59,130,246,0.06),rgba(16,185,129,0.04));
+  border-bottom:1px solid var(--border);
+}
+.modal-team{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;}
+.modal-flag{font-size:3rem;line-height:1;}
+.modal-tname{font-size:0.9rem;font-weight:700;color:var(--white);text-align:center;}
+.modal-vs{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--muted);flex-shrink:0;}
+.modal-live-score{
+  text-align:center;
+  font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1;
+}
+.modal-time-info{font-size:0.72rem;color:var(--muted2);text-align:center;margin-top:4px;}
+
+.squad-section{padding:16px 20px;}
+.squad-title{
+  font-size:0.7rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:12px;padding-bottom:6px;
+  border-bottom:1px solid var(--border);
+}
+.squad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.player-card{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;transition:all 0.2s;
+}
+.player-card:hover{border-color:var(--border2);background:var(--card2);}
+.player-pos{
+  font-size:0.58rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:3px;
+}
+.player-pos.gk{color:#f59e0b;}
+.player-pos.df{color:#3b82f6;}
+.player-pos.mf{color:#10b981;}
+.player-pos.fw{color:#ef4444;}
+.player-num{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--white);line-height:1;}
+.player-name{font-size:0.78rem;font-weight:500;color:var(--text);line-height:1.3;margin-top:2px;}
+.player-club{font-size:0.65rem;color:var(--muted);margin-top:2px;}
+
+/* LOADING SPINNER */
+.spinner{
+  display:flex;align-items:center;justify-content:center;padding:2rem;
+  font-size:0.8rem;color:var(--muted2);gap:8px;
+}
+.spin{
+  width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--accent);
+  border-radius:50%;animation:spin 0.7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* LIVE SCORE SETTINGS — compact gear icon + slide drawer */
+.live-settings-btn{
+  background:none;border:1px solid var(--border);border-radius:8px;
+  color:var(--muted2);font-size:1rem;width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;flex-shrink:0;
+}
+.live-settings-btn:hover{border-color:var(--accent);color:var(--accent2);}
+.live-settings-btn.has-key{border-color:rgba(34,197,94,0.5);color:var(--live);}
+.live-drawer{
+  overflow:hidden;max-height:0;
+  transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.3s;
+  opacity:0;margin-bottom:0;
+}
+.live-drawer.open{max-height:120px;opacity:1;margin-bottom:1.5rem;}
+.live-drawer-inner{
+  background:linear-gradient(135deg,rgba(59,130,246,0.07),rgba(16,185,129,0.04));
+  border:1px solid rgba(59,130,246,0.18);border-radius:12px;
+  padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.live-drawer-icon{font-size:1.2rem;}
+.live-drawer-text{flex:1;min-width:160px;}
+.live-drawer-title{font-weight:600;color:var(--white);font-size:0.85rem;}
+.live-drawer-sub{font-size:0.7rem;color:var(--muted2);margin-top:2px;}
+.live-banner-input{
+  background:var(--card);border:1px solid var(--border2);border-radius:8px;
+  padding:7px 12px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.78rem;
+  flex:1;min-width:150px;outline:none;transition:border 0.2s;
+}
+.live-banner-input::placeholder{color:var(--muted);}
+.live-banner-input:focus{border-color:var(--accent);}
+.live-banner-btn{
+  background:linear-gradient(135deg,var(--accent),#2563eb);border:none;
+  color:#fff;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;
+  padding:7px 16px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:opacity 0.2s;
+}
+.live-banner-btn:hover{opacity:0.85;}
+.live-active-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);
+  color:var(--live);font-size:0.7rem;font-weight:600;letter-spacing:1px;
+  padding:3px 10px;border-radius:20px;
+}
+/* Stage pills row with settings btn */
+.schedule-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.stage-pills-inner{display:flex;gap:6px;flex-wrap:wrap;flex:1;}
+
+/* GROUPS TAB */
+.groups-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.group-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.group-card-hd{
+  background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(16,185,129,0.06));
+  padding:10px 14px;border-bottom:1px solid var(--border);
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--accent2);
+}
+.group-row{
+  display:flex;align-items:center;gap:8px;padding:9px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.03);transition:background 0.2s;cursor:pointer;
+}
+.group-row:hover{background:rgba(255,255,255,0.03);}
+.group-row:last-child{border-bottom:none;}
+.group-flag{font-size:1.1rem;}
+.group-tname{font-size:0.85rem;font-weight:500;flex:1;color:var(--text);}
+.group-fav-btn{background:none;border:none;font-size:0.75rem;cursor:pointer;opacity:0.25;transition:all 0.2s;}
+.group-fav-btn:hover{opacity:0.7;}
+.group-fav-btn.on{opacity:1;}
+
+/* FAV EMPTY */
+.fav-empty{text-align:center;padding:5rem 2rem;color:var(--muted);}
+.fav-empty-ico{font-size:3rem;margin-bottom:1rem;}
+.fav-empty-t{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;color:var(--text);margin-bottom:0.5rem;}
+
+/* TAB CONTENT */
+.tab-c{display:none;}
+.tab-c.on{display:block;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:1000;
+  background:var(--card2);border:1px solid var(--border2);border-left:3px solid var(--green2);
+  border-radius:10px;padding:12px 16px;
+  transform:translateX(130%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  max-width:280px;font-size:0.82rem;
+}
+.toast.show{transform:translateX(0);}
+.toast-t{font-weight:600;color:var(--green2);font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+
+/* NO RESULTS */
+.no-res{text-align:center;padding:3rem;color:var(--muted);font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;display:none;}
+
+/* TIMEZONE SELECTOR */
+.tz-wrap{position:relative;flex-shrink:0;}
+.tz-btn{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg3);border:1px solid var(--border2);border-radius:8px;
+  color:var(--text);font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;
+  padding:5px 10px;cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.tz-btn:hover{border-color:var(--accent);background:var(--card2);}
+.tz-btn .tz-flag{font-size:0.95rem;}
+.tz-btn .tz-chevron{font-size:0.6rem;color:var(--muted);transition:transform 0.2s;}
+.tz-wrap.open .tz-chevron{transform:rotate(180deg);}
+.tz-dropdown{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:12px;
+  min-width:260px;max-height:400px;overflow-y:auto;
+  box-shadow:0 16px 48px rgba(0,0,0,0.6);
+  opacity:0;pointer-events:none;transform:translateY(-6px);
+  transition:all 0.2s cubic-bezier(0.4,0,0.2,1);z-index:600;
+  scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
+}
+.tz-dropdown::-webkit-scrollbar{width:4px;}
+.tz-dropdown::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.tz-wrap.open .tz-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.tz-search-wrap{padding:10px 10px 6px;position:sticky;top:0;background:var(--bg2);border-bottom:1px solid var(--border);}
+.tz-search{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;
+  padding:6px 10px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.75rem;
+  outline:none;transition:border 0.2s;
+}
+.tz-search::placeholder{color:var(--muted);}
+.tz-search:focus{border-color:var(--accent);}
+.tz-region{padding:6px 12px 2px;font-size:0.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.tz-option{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;cursor:pointer;transition:background 0.15s;
+}
+.tz-option:hover{background:rgba(255,255,255,0.04);}
+.tz-option.selected{background:rgba(59,130,246,0.1);}
+.tz-opt-flag{font-size:1.1rem;flex-shrink:0;}
+.tz-opt-info{flex:1;min-width:0;}
+.tz-opt-name{font-size:0.8rem;font-weight:500;color:var(--text);}
+.tz-opt-offset{font-size:0.68rem;color:var(--muted2);}
+.tz-opt-check{font-size:0.8rem;color:var(--accent2);opacity:0;}
+.tz-option.selected .tz-opt-check{opacity:1;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.72rem;color:var(--muted);letter-spacing:0.5px;line-height:1.8;}
+footer strong{color:var(--accent2);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .matches-grid{grid-template-columns:1fr;}
+  .groups-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:1.5rem;}
+  .countdown-row{gap:6px;}
+  .cd-box{min-width:58px;padding:10px 10px;}
+  .squad-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+  .modal-match-info{flex-direction:column;gap:1rem;}
+  .nav-logo{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="intro-bg"></div>
+  <div class="intro-field-lines"></div>
+  <div class="intro-circle"></div>
+  <div class="intro-circle"></div>
+  <div class="intro-circle"></div>
+  <div class="intro-ball">⚽</div>
+  <div class="intro-title">
+    <div class="line1">FIFA</div>
+    <div class="line2">WORLD</div>
+    <div class="line3">CUP 2026</div>
+  </div>
+  <div class="intro-sub">USA &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Mexico</div>
+  <div class="intro-hosts">
+    <span class="intro-host">🇺🇸</span>
+    <span class="intro-host">🇨🇦</span>
+    <span class="intro-host">🇲🇽</span>
+  </div>
+  <div class="intro-bar"></div>
+  <button class="intro-skip" onclick="skipIntro()">Skip ›</button>
+</div>
+
+<!-- ===== SITE ===== -->
+<div id="site">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-spotlight"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="hero-eyebrow">⚽ All Match Timings in IST</div>
+    <div class="hero-title">
+      <div class="t1">FIFA</div>
+      <div class="t2">WORLD CUP</div>
+      <div class="t3">20<span class="t4">26</span></div>
+    </div>
+    <div class="hero-tagline">USA &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Mexico &nbsp;·&nbsp; June 11 – July 19</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n">48</div><div class="hero-stat-l">Nations</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">104</div><div class="hero-stat-l">Matches</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">39</div><div class="hero-stat-l">Days</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">16</div><div class="hero-stat-l">Venues</div></div>
+    </div>
+    <div class="countdown-wrap">
+      <div class="countdown-label">Tournament Opens In</div>
+      <div class="countdown-row">
+        <div class="cd-box"><div class="cd-n" id="cd-d">--</div><div class="cd-u">Days</div></div>
+        <div class="cd-box"><div class="cd-n" id="cd-h">--</div><div class="cd-u">Hours</div></div>
+        <div class="cd-box"><div class="cd-n" id="cd-m">--</div><div class="cd-u">Mins</div></div>
+        <div class="cd-box"><div class="cd-n" id="cd-s">--</div><div class="cd-u">Secs</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span class="scroll-cue-text">Scroll</span>
+    <span class="scroll-cue-arrow">↓</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">WC 2026</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('schedule',this)">Schedule</button>
+      <button class="nav-tab" onclick="switchTab('groups',this)">Groups</button>
+      <button class="nav-tab" onclick="switchTab('knockout',this)">Knockout</button>
+      <button class="nav-tab" onclick="switchTab('favorites',this)">⭐ Favorites</button>
+    </div>
+    <div class="tz-wrap" id="tz-wrap">
+      <button class="tz-btn" onclick="toggleTzDropdown()" id="tz-btn">
+        <span class="tz-flag" id="tz-flag">🇮🇳</span>
+        <span id="tz-label">IST</span>
+        <span class="tz-chevron">▼</span>
+      </button>
+      <div class="tz-dropdown" id="tz-dropdown">
+        <div class="tz-search-wrap">
+          <input class="tz-search" id="tz-search" type="text" placeholder="Search timezone or city…" oninput="filterTz(this.value)">
+        </div>
+        <div id="tz-list"></div>
+      </div>
+    </div>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search-input" type="text" placeholder="Search team…" oninput="onSearch(this.value)">
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- SCHEDULE -->
+  <div class="tab-c on" id="tab-schedule">
+    <!-- live scores status bar - auto connects, no key needed -->
+    <div class="live-drawer" id="live-drawer">
+      <div class="live-drawer-inner">
+        <div class="live-drawer-icon">📡</div>
+        <div class="live-drawer-text">
+          <div class="live-drawer-title">Live Scores <span id="live-active-badge"></span></div>
+          <div class="live-drawer-sub" id="live-drawer-sub">Connecting to live score server…</div>
+        </div>
+        <div id="live-status-indicator" style="font-size:0.72rem;color:var(--muted2);white-space:nowrap;text-align:right;"></div>
+      </div>
+    </div>
+
+    <!-- toolbar: stage pills + gear icon -->
+    <div class="schedule-toolbar">
+      <div class="stage-pills-inner">
+        <button class="stage-pill active" onclick="setStage('all',this)">All</button>
+        <button class="stage-pill" onclick="setStage('group',this)">Group Stage</button>
+        <button class="stage-pill" onclick="setStage('r32',this)">Round of 32</button>
+        <button class="stage-pill" onclick="setStage('r16',this)">Round of 16</button>
+        <button class="stage-pill" onclick="setStage('qf',this)">Quarterfinals</button>
+        <button class="stage-pill" onclick="setStage('sf',this)">Semifinals</button>
+        <button class="stage-pill" onclick="setStage('final',this)">Final</button>
+      </div>
+      <button class="live-settings-btn" id="live-settings-btn" onclick="toggleLiveDrawer()" title="Live Score Status">📡</button>
+    </div>
+    <div id="schedule-body"></div>
+    <div class="no-res" id="no-res">No matches found</div>
+  </div>
+
+  <!-- GROUPS -->
+  <div class="tab-c" id="tab-groups">
+    <div class="sec-hd"><div class="sec-hd-title">All 12 Groups</div><div class="sec-hd-line"></div><div class="sec-hd-count">48 Teams</div></div>
+    <div class="groups-grid" id="groups-body"></div>
+  </div>
+
+  <!-- KNOCKOUT -->
+  <div class="tab-c" id="tab-knockout">
+    <div class="sec-hd"><div class="sec-hd-title">Knockout Stage</div><div class="sec-hd-line"></div></div>
+    <div id="knockout-body"></div>
+  </div>
+
+  <!-- FAVORITES -->
+  <div class="tab-c" id="tab-favorites">
+    <div class="sec-hd"><div class="sec-hd-title">My Favorites</div><div class="sec-hd-line"></div></div>
+    <div id="favorites-body"></div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>FIFA World Cup 2026</strong> &nbsp;·&nbsp; Times shown in <span id="tz-footer">IST — India (UTC+5:30)</span><br>
+  June 11 – July 19, 2026 &nbsp;·&nbsp; USA, Canada & Mexico<br>
+  <span style="color:var(--muted)">Live scores powered by <strong style="color:var(--accent2)">worldcup26.ir</strong> — free &amp; automatic, no key needed</span>
+</footer>
+
+</div><!-- /site -->
+
+<!-- SQUAD MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Match Details</div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-t" id="toast-t"></div><div id="toast-m"></div></div>
+
+<script>
+// =============================================
+// DATA
+// =============================================
+const FLAGS = {
+  'Mexico':'🇲🇽','South Africa':'🇿🇦','Korea Republic':'🇰🇷','Czechia':'🇨🇿',
+  'Canada':'🇨🇦','Bosnia and Herzegovina':'🇧🇦','USA':'🇺🇸','Paraguay':'🇵🇾',
+  'Haiti':'🇭🇹','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Australia':'🇦🇺','Türkiye':'🇹🇷',
+  'Brazil':'🇧🇷','Morocco':'🇲🇦','Qatar':'🇶🇦','Switzerland':'🇨🇭',
+  'Côte d\'Ivoire':'🇨🇮','Ecuador':'🇪🇨','Germany':'🇩🇪','Curaçao':'🇨🇼',
+  'Netherlands':'🇳🇱','Japan':'🇯🇵','Sweden':'🇸🇪','Tunisia':'🇹🇳',
+  'Saudi Arabia':'🇸🇦','Uruguay':'🇺🇾','Spain':'🇪🇸','Cabo Verde':'🇨🇻',
+  'IR Iran':'🇮🇷','New Zealand':'🇳🇿','Belgium':'🇧🇪','Egypt':'🇪🇬',
+  'France':'🇫🇷','Senegal':'🇸🇳','Iraq':'🇮🇶','Norway':'🇳🇴',
+  'Argentina':'🇦🇷','Algeria':'🇩🇿','Austria':'🇦🇹','Jordan':'🇯🇴',
+  'Ghana':'🇬🇭','Panama':'🇵🇦','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Croatia':'🇭🇷',
+  'Portugal':'🇵🇹','Congo DR':'🇨🇩','Uzbekistan':'🇺🇿','Colombia':'🇨🇴',
+};
+
+// Squads (key players per team, 23-man WC style)
+const SQUADS = {
+  'Mexico':{
+    GK:[{n:'G. Ochoa',c:'America',no:13},{n:'R. Jiménez',c:'Feyenoord',no:1}],
+    DF:[{n:'J. Sánchez',c:'América',no:2},{n:'C. Salcedo',c:'Chivas',no:3},{n:'H. Moreno',c:'LA Galaxy',no:5},{n:'J. Gallardo',c:'Cruz Azul',no:23}],
+    MF:[{n:'E. Álvarez',c:'Leeds Utd',no:18},{n:'C. Rodríguez',c:'Tigres',no:7},{n:'A. Guardado',c:'Betis',no:18},{n:'O. Rivas',c:'Millwall',no:10}],
+    FW:[{n:'R. Jiménez',c:'Atlético',no:9},{n:'H. Lozano',c:'PSV',no:22},{n:'S. Córdova',c:'Cruz Azul',no:11},{n:'F. Antuna',c:'Chivas',no:19}]
+  },
+  'Brazil':{
+    GK:[{n:'Alisson',c:'Liverpool',no:1},{n:'Ederson',c:'Man City',no:23}],
+    DF:[{n:'Danilo',c:'Juventus',no:2},{n:'Marquinhos',c:'PSG',no:4},{n:'Militão',c:'Real Madrid',no:3},{n:'Alex Sandro',c:'Juventus',no:6}],
+    MF:[{n:'Casemiro',c:'Man Utd',no:5},{n:'Lucas Paquetá',c:'West Ham',no:10},{n:'Fred',c:'Man Utd',no:8},{n:'Fabinho',c:'Al-Ittihad',no:15}],
+    FW:[{n:'Vinicius Jr',c:'Real Madrid',no:7},{n:'Rodrygo',c:'Real Madrid',no:11},{n:'Neymar Jr',c:'Al-Hilal',no:10},{n:'Richarlison',c:'Spurs',no:9}]
+  },
+  'France':{
+    GK:[{n:'H. Lloris',c:'LA FC',no:1},{n:'M. Maignan',c:'AC Milan',no:16}],
+    DF:[{n:'T. Hernández',c:'AC Milan',no:22},{n:'R. Konaté',c:'Liverpool',no:5},{n:'D. Upamecano',c:'Bayern',no:4},{n:'J. Koundé',c:'Barcelona',no:21}],
+    MF:[{n:'N. Kanté',c:'Al-Ittihad',no:13},{n:'A. Tchouaméni',c:'Real Madrid',no:8},{n:'A. Rabiot',c:'Juventus',no:14},{n:'E. Camavinga',c:'Real Madrid',no:12}],
+    FW:[{n:'K. Mbappé',c:'Real Madrid',no:10},{n:'O. Dembélé',c:'PSG',no:11},{n:'O. Giroud',c:'LA FC',no:9},{n:'M. Thuram',c:'Inter Milan',no:15}]
+  },
+  'Argentina':{
+    GK:[{n:'E. Martínez',c:'Aston Villa',no:23},{n:'G. Rulli',c:'Ajax',no:1}],
+    DF:[{n:'N. Tagliafico',c:'Lyon',no:3},{n:'C. Romero',c:'Spurs',no:13},{n:'L. Martínez',c:'Inter Milan',no:4},{n:'G. Montiel',c:'Nottm Forest',no:2}],
+    MF:[{n:'R. De Paul',c:'Atlético',no:7},{n:'L. Paredes',c:'Roma',no:5},{n:'A. MacAllister',c:'Liverpool',no:20},{n:'G. Lo Celso',c:'Villarreal',no:8}],
+    FW:[{n:'L. Messi',c:'Inter Miami',no:10},{n:'J. Álvarez',c:'Man City',no:9},{n:'Á. Di María',c:'Benfica',no:11},{n:'L. Ocampos',c:'Sevilla',no:15}]
+  },
+  'England':{
+    GK:[{n:'J. Pickford',c:'Everton',no:1},{n:'A. Ramsdale',c:'Arsenal',no:22}],
+    DF:[{n:'T. Alexander-Arnold',c:'Real Madrid',no:2},{n:'H. Maguire',c:'Man Utd',no:5},{n:'J. Stones',c:'Man City',no:5},{n:'L. Shaw',c:'Man Utd',no:3}],
+    MF:[{n:'D. Rice',c:'Arsenal',no:4},{n:'J. Bellingham',c:'Real Madrid',no:22},{n:'P. Foden',c:'Man City',no:20},{n:'M. Mount',c:'Man Utd',no:19}],
+    FW:[{n:'H. Kane',c:'Bayern',no:9},{n:'B. Saka',c:'Arsenal',no:17},{n:'R. Sterling',c:'Chelsea',no:10},{n:'J. Grealish',c:'Man City',no:7}]
+  },
+  'Germany':{
+    GK:[{n:'M. Neuer',c:'Bayern',no:1},{n:'M. ter Stegen',c:'Barcelona',no:22}],
+    DF:[{n:'J. Kimmich',c:'Bayern',no:6},{n:'A. Rüdiger',c:'Real Madrid',no:2},{n:'M. Gvardiol',c:'Man City',no:15},{n:'T. Süle',c:'BVB',no:4}],
+    MF:[{n:'L. Goretzka',c:'Bayern',no:8},{n:'I. Gündoğan',c:'Barcelona',no:21},{n:'J. Musiala',c:'Bayern',no:10},{n:'K. Havertz',c:'Chelsea',no:7}],
+    FW:[{n:'T. Müller',c:'Bayern',no:13},{n:'L. Nmecha',c:'Man Utd',no:19},{n:'K. Adeyemi',c:'BVB',no:27},{n:'F. Wirtz',c:'Bayer Leverkusen',no:18}]
+  },
+  'Spain':{
+    GK:[{n:'U. Simón',c:'Athletic Club',no:1},{n:'D. Raya',c:'Arsenal',no:23}],
+    DF:[{n:'C. Azpilicueta',c:'Atlético',no:2},{n:'A. Laporte',c:'Al-Nassr',no:14},{n:'P. Torres',c:'Atlético',no:12},{n:'J. Gayà',c:'Valencia',no:3}],
+    MF:[{n:'S. Busquets',c:'Inter Miami',no:5},{n:'M. Llorente',c:'Atlético',no:14},{n:'G. Rodri',c:'Man City',no:16},{n:'P. Pedri',c:'Barcelona',no:26}],
+    FW:[{n:'F. Torres',c:'Barcelona',no:17},{n:'A. Morata',c:'Atlético',no:7},{n:'D. Olmo',c:'Barcelona',no:10},{n:'N. Williams',c:'Athletic Club',no:11}]
+  },
+  'Portugal':{
+    GK:[{n:'R. Patrício',c:'Roma',no:1},{n:'D. Costa',c:'Porto',no:12}],
+    DF:[{n:'João Cancelo',c:'Barcelona',no:20},{n:'R. Dias',c:'Man City',no:3},{n:'Pepe',c:'Porto',no:3},{n:'Nuno Mendes',c:'PSG',no:22}],
+    MF:[{n:'Bernardo Silva',c:'Man City',no:10},{n:'Bruno Fernandes',c:'Man Utd',no:8},{n:'Rúben Neves',c:'Al-Hilal',no:8},{n:'J. Moutinho',c:'Wolves',no:11}],
+    FW:[{n:'C. Ronaldo',c:'Al-Nassr',no:7},{n:'João Félix',c:'Atlético',no:11},{n:'Diogo Jota',c:'Liverpool',no:20},{n:'R. Leão',c:'AC Milan',no:17}]
+  },
+  'Netherlands':{
+    GK:[{n:'A. Flekken',c:'Brentford',no:1},{n:'J. Bijlow',c:'Feyenoord',no:22}],
+    DF:[{n:'D. Dumfries',c:'Inter Milan',no:22},{n:'M. de Ligt',c:'Man Utd',no:4},{n:'V. van Dijk',c:'Liverpool',no:5},{n:'T. Malacia',c:'Man Utd',no:17}],
+    MF:[{n:'F. de Jong',c:'Barcelona',no:21},{n:'D. Blind',c:'Girona',no:17},{n:'T. Reijnders',c:'AC Milan',no:14},{n:'X. Simons',c:'PSG',no:10}],
+    FW:[{n:'V. van Nistelrooij',c:'PSV',no:20},{n:'D. Bergwijn',c:'Ajax',no:7},{n:'C. Gakpo',c:'Liverpool',no:11},{n:'W. Weghorst',c:'Burnley',no:9}]
+  },
+  'Belgium':{
+    GK:[{n:'T. Courtois',c:'Real Madrid',no:1},{n:'S. Mignolet',c:'Club Brugge',no:12}],
+    DF:[{n:'T. Castagne',c:'Leicester',no:2},{n:'T. Alderweireld',c:'Royal Antwerp',no:4},{n:'J. Vertonghen',c:'Anderlecht',no:5},{n:'T. Meunier',c:'BVB',no:22}],
+    MF:[{n:'K. De Bruyne',c:'Man City',no:7},{n:'A. Witsel',c:'Atlético',no:6},{n:'Y. Tielemans',c:'Aston Villa',no:8},{n:'T. Hazard',c:'Real Madrid',no:10}],
+    FW:[{n:'R. Lukaku',c:'Roma',no:9},{n:'L. Openda',c:'RB Leipzig',no:16},{n:'D. Mertens',c:'Galatasaray',no:14},{n:'C. De Ketelaere',c:'Atalanta',no:17}]
+  },
+  'Japan':{
+    GK:[{n:'S. Gonda',c:'Sint-Truiden',no:1},{n:'D. Schmidt',c:'Sanfrecce',no:12}],
+    DF:[{n:'H. Sakai',c:'Urawa',no:2},{n:'T. Tomiyasu',c:'Arsenal',no:5},{n:'K. Itakura',c:'Man City',no:4},{n:'Y. Nagatomo',c:'FC Tokyo',no:5}],
+    MF:[{n:'G. Doan',c:'Freiburg',no:8},{n:'H. Ito',c:'Freiburg',no:3},{n:'W. Endo',c:'Liverpool',no:17},{n:'T. Minamino',c:'Monaco',no:10}],
+    FW:[{n:'D. Kamada',c:'Lazio',no:9},{n:'K. Mitoma',c:'Brighton',no:11},{n:'R. Doan',c:'PSG',no:7},{n:'T. Ueda',c:'Feyenoord',no:15}]
+  },
+  'Uruguay':{
+    GK:[{n:'F. Muslera',c:'Galatasaray',no:1},{n:'S. Rochet',c:'Nacional',no:23}],
+    DF:[{n:'J. Giménez',c:'Atlético',no:2},{n:'D. Godín',c:'Vélez',no:3},{n:'R. Araújo',c:'Barcelona',no:4},{n:'M. Olivera',c:'Getafe',no:22}],
+    MF:[{n:'F. Valverde',c:'Real Madrid',no:14},{n:'R. Bentancur',c:'Spurs',no:8},{n:'M. Vecino',c:'Lazio',no:15},{n:'G. De Arrascaeta',c:'Flamengo',no:10}],
+    FW:[{n:'L. Suárez',c:'Nacional',no:9},{n:'E. Cavani',c:'Valencia',no:7},{n:'D. Núñez',c:'Liverpool',no:11},{n:'M. Gómez',c:'Valencia',no:17}]
+  },
+  'Morocco':{
+    GK:[{n:'Y. Bounou',c:'Al-Hilal',no:1},{n:'M. Zniti',c:'Wydad',no:16}],
+    DF:[{n:'A. Hakimi',c:'PSG',no:2},{n:'R. Saïss',c:'Besiktas',no:5},{n:'N. Aguerd',c:'West Ham',no:4},{n:'Y. Attiyat Allah',c:'Raja',no:3}],
+    MF:[{n:'S. Amrabat',c:'Man Utd',no:4},{n:'I. Ounahi',c:'Marseille',no:8},{n:'A. Ezzalzouli',c:'Betis',no:7},{n:'B. Bourigeaud',c:'Rennes',no:14}],
+    FW:[{n:'Y. En-Nesyri',c:'Fenerbahçe',no:19},{n:'H. Ziyech',c:'Galatasaray',no:22},{n:'S. Boufal',c:'Southampton',no:19},{n:'R. Dari',c:'Rennes',no:11}]
+  },
+  'USA':{
+    GK:[{n:'M. Turner',c:'Arsenal',no:1},{n:'Z. Steffen',c:'Middlesbrough',no:12}],
+    DF:[{n:'S. Dest',c:'PSV',no:2},{n:'M. Ream',c:'Fulham',no:5},{n:'A. Robinson',c:'Fulham',no:3},{n:'C. Richards',c:'Crystal Palace',no:22}],
+    MF:[{n:'T. Adams',c:'Southampton',no:4},{n:'Y. Musah',c:'AC Milan',no:8},{n:'B. Aaronson',c:'Leeds',no:11},{n:'C. Roldan',c:'Seattle',no:15}],
+    FW:[{n:'C. Pulisic',c:'AC Milan',no:10},{n:'R. Weah',c:'Juventus',no:21},{n:'J. Wright',c:'Nottm Forest',no:7},{n:'F. Ferreira',c:'Dallas',no:9}]
+  },
+  'Canada':{
+    GK:[{n:'M. Crepeau',c:'LA FC',no:1},{n:'J. St. Clair',c:'Colorado',no:18}],
+    DF:[{n:'A. Johnston',c:'Celtic',no:12},{n:'S. Miller',c:'Middlesbrough',no:5},{n:'D. Cornelius',c:'Copenhagen',no:6},{n:'J. Laryea',c:'Toronto',no:22}],
+    MF:[{n:'A. Davies',c:'Bayern',no:3},{n:'S. Eustaquio',c:'Porto',no:7},{n:'M. Kaye',c:'Bayer Lev.',no:14},{n:'J. David',c:'Lille',no:20}],
+    FW:[{n:'C. Buchanan',c:'Club Brugge',no:11},{n:'T. Hoilett',c:'Reading',no:10},{n:'L. Larin',c:'Beşiktaş',no:9},{n:'A. Osorio',c:'Toronto',no:6}]
+  },
+  'Australia':{
+    GK:[{n:'M. Ryan',c:'Copenhagen',no:1},{n:'J. Degenek',c:'Columbus',no:20}],
+    DF:[{n:'N. Atkinson',c:'Napoli',no:2},{n:'H. Souttar',c:'Leicester',no:5},{n:'K. Rowles',c:'Hearts',no:19},{n:'A. Behich',c:'Dundee Utd',no:3}],
+    MF:[{n:'A. Mooy',c:'Celtic',no:13},{n:'R. McGree',c:'Middlesbrough',no:8},{n:'J. Irvine',c:'Everton',no:15},{n:'K. Yengi',c:'Portsmouth',no:11}],
+    FW:[{n:'M. Leckie',c:'Melbourne City',no:7},{n:'J. Maclaren',c:'Melbourne City',no:9},{n:'T. Hrustic',c:'Hellas Verona',no:10},{n:'M. Goodwin',c:'St Mirren',no:17}]
+  }
+};
+
+// Default squad for teams without full data
+function getDefaultSquad(teamName) {
+  return {
+    GK:[{n:'Goalkeeper 1',c:teamName,no:1},{n:'Goalkeeper 2',c:teamName,no:12}],
+    DF:[{n:'Defender 1',c:teamName,no:2},{n:'Defender 2',c:teamName,no:3},{n:'Defender 3',c:teamName,no:4},{n:'Defender 4',c:teamName,no:5}],
+    MF:[{n:'Midfielder 1',c:teamName,no:6},{n:'Midfielder 2',c:teamName,no:7},{n:'Midfielder 3',c:teamName,no:8},{n:'Midfielder 4',c:teamName,no:10}],
+    FW:[{n:'Forward 1',c:teamName,no:9},{n:'Forward 2',c:teamName,no:11},{n:'Forward 3',c:teamName,no:19}]
+  };
+}
+
+// Groups
+const GROUPS = {
+  A:[{n:'Mexico',f:'🇲🇽'},{n:'South Africa',f:'🇿🇦'},{n:'Korea Republic',f:'🇰🇷'},{n:'Czechia',f:'🇨🇿'}],
+  B:[{n:'Canada',f:'🇨🇦'},{n:'Switzerland',f:'🇨🇭'},{n:'Qatar',f:'🇶🇦'},{n:'Bosnia and Herzegovina',f:'🇧🇦'}],
+  C:[{n:'Brazil',f:'🇧🇷'},{n:'Morocco',f:'🇲🇦'},{n:'Scotland',f:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},{n:'Haiti',f:'🇭🇹'}],
+  D:[{n:'USA',f:'🇺🇸'},{n:'Australia',f:'🇦🇺'},{n:'Paraguay',f:'🇵🇾'},{n:'Türkiye',f:'🇹🇷'}],
+  E:[{n:'Germany',f:'🇩🇪'},{n:"Côte d'Ivoire",f:'🇨🇮'},{n:'Ecuador',f:'🇪🇨'},{n:'Curaçao',f:'🇨🇼'}],
+  F:[{n:'Netherlands',f:'🇳🇱'},{n:'Japan',f:'🇯🇵'},{n:'Sweden',f:'🇸🇪'},{n:'Tunisia',f:'🇹🇳'}],
+  G:[{n:'Belgium',f:'🇧🇪'},{n:'IR Iran',f:'🇮🇷'},{n:'Egypt',f:'🇪🇬'},{n:'New Zealand',f:'🇳🇿'}],
+  H:[{n:'Spain',f:'🇪🇸'},{n:'Uruguay',f:'🇺🇾'},{n:'Saudi Arabia',f:'🇸🇦'},{n:'Cabo Verde',f:'🇨🇻'}],
+  I:[{n:'France',f:'🇫🇷'},{n:'Senegal',f:'🇸🇳'},{n:'Norway',f:'🇳🇴'},{n:'Iraq',f:'🇮🇶'}],
+  J:[{n:'Argentina',f:'🇦🇷'},{n:'Austria',f:'🇦🇹'},{n:'Algeria',f:'🇩🇿'},{n:'Jordan',f:'🇯🇴'}],
+  K:[{n:'Portugal',f:'🇵🇹'},{n:'Congo DR',f:'🇨🇩'},{n:'Uzbekistan',f:'🇺🇿'},{n:'Colombia',f:'🇨🇴'}],
+  L:[{n:'England',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},{n:'Croatia',f:'🇭🇷'},{n:'Ghana',f:'🇬🇭'},{n:'Panama',f:'🇵🇦'}],
+};
+
+// Matches
+const MATCHES = [
+  {id:1,date:'2026-06-11',etH:15,etM:0,home:'Mexico',away:'South Africa',group:'A',stage:'group',venue:"Estadio Azteca",city:'Mexico City'},
+  {id:2,date:'2026-06-11',etH:22,etM:0,home:'Korea Republic',away:'Czechia',group:'A',stage:'group',venue:'Estadio Guadalajara',city:'Guadalajara'},
+  {id:3,date:'2026-06-12',etH:15,etM:0,home:'Canada',away:'Bosnia and Herzegovina',group:'B',stage:'group',venue:'BMO Field',city:'Toronto'},
+  {id:4,date:'2026-06-12',etH:21,etM:0,home:'USA',away:'Paraguay',group:'D',stage:'group',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:5,date:'2026-06-13',etH:18,etM:0,home:'Brazil',away:'Morocco',group:'C',stage:'group',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:6,date:'2026-06-13',etH:21,etM:0,home:'Haiti',away:'Scotland',group:'C',stage:'group',venue:'Gillette Stadium',city:'Boston'},
+  {id:7,date:'2026-06-13',etH:15,etM:0,home:'Qatar',away:'Switzerland',group:'B',stage:'group',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:8,date:'2026-06-14',etH:0,etM:0,home:'Australia',away:'Türkiye',group:'D',stage:'group',venue:'BC Place',city:'Vancouver'},
+  {id:9,date:'2026-06-14',etH:13,etM:0,home:'Germany',away:'Curaçao',group:'E',stage:'group',venue:'NRG Stadium',city:'Houston'},
+  {id:10,date:'2026-06-14',etH:19,etM:0,home:"Côte d'Ivoire",away:'Ecuador',group:'E',stage:'group',venue:'Lincoln Financial Field',city:'Philadelphia'},
+  {id:11,date:'2026-06-14',etH:16,etM:0,home:'Netherlands',away:'Japan',group:'F',stage:'group',venue:'AT&T Stadium',city:'Dallas'},
+  {id:12,date:'2026-06-14',etH:22,etM:0,home:'Sweden',away:'Tunisia',group:'F',stage:'group',venue:'Estadio BBVA',city:'Monterrey'},
+  {id:13,date:'2026-06-15',etH:12,etM:0,home:'Spain',away:'Cabo Verde',group:'H',stage:'group',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:14,date:'2026-06-15',etH:18,etM:0,home:'Saudi Arabia',away:'Uruguay',group:'H',stage:'group',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:15,date:'2026-06-15',etH:15,etM:0,home:'Belgium',away:'Egypt',group:'G',stage:'group',venue:'Lumen Field',city:'Seattle'},
+  {id:16,date:'2026-06-15',etH:21,etM:0,home:'IR Iran',away:'New Zealand',group:'G',stage:'group',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:17,date:'2026-06-16',etH:15,etM:0,home:'France',away:'Senegal',group:'I',stage:'group',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:18,date:'2026-06-16',etH:18,etM:0,home:'Iraq',away:'Norway',group:'I',stage:'group',venue:'Gillette Stadium',city:'Boston'},
+  {id:19,date:'2026-06-16',etH:21,etM:0,home:'Argentina',away:'Algeria',group:'J',stage:'group',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:20,date:'2026-06-17',etH:0,etM:0,home:'Austria',away:'Jordan',group:'J',stage:'group',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:21,date:'2026-06-17',etH:13,etM:0,home:'Portugal',away:'Congo DR',group:'K',stage:'group',venue:'NRG Stadium',city:'Houston'},
+  {id:22,date:'2026-06-17',etH:16,etM:0,home:'England',away:'Croatia',group:'L',stage:'group',venue:'AT&T Stadium',city:'Dallas'},
+  {id:23,date:'2026-06-17',etH:19,etM:0,home:'Ghana',away:'Panama',group:'L',stage:'group',venue:'BMO Field',city:'Toronto'},
+  {id:24,date:'2026-06-17',etH:22,etM:0,home:'Uzbekistan',away:'Colombia',group:'K',stage:'group',venue:'Estadio Azteca',city:'Mexico City'},
+  {id:25,date:'2026-06-18',etH:12,etM:0,home:'Czechia',away:'South Africa',group:'A',stage:'group',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:26,date:'2026-06-18',etH:15,etM:0,home:'Switzerland',away:'Bosnia and Herzegovina',group:'B',stage:'group',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:27,date:'2026-06-18',etH:18,etM:0,home:'Canada',away:'Qatar',group:'B',stage:'group',venue:'BC Place',city:'Vancouver'},
+  {id:28,date:'2026-06-18',etH:21,etM:0,home:'Mexico',away:'Korea Republic',group:'A',stage:'group',venue:'Estadio Guadalajara',city:'Guadalajara'},
+  {id:29,date:'2026-06-19',etH:15,etM:0,home:'USA',away:'Australia',group:'D',stage:'group',venue:'Lumen Field',city:'Seattle'},
+  {id:30,date:'2026-06-19',etH:18,etM:0,home:'Scotland',away:'Morocco',group:'C',stage:'group',venue:'Gillette Stadium',city:'Boston'},
+  {id:31,date:'2026-06-19',etH:20,etM:30,home:'Brazil',away:'Haiti',group:'C',stage:'group',venue:'Lincoln Financial Field',city:'Philadelphia'},
+  {id:32,date:'2026-06-19',etH:23,etM:0,home:'Türkiye',away:'Paraguay',group:'D',stage:'group',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:33,date:'2026-06-20',etH:13,etM:0,home:'Netherlands',away:'Sweden',group:'F',stage:'group',venue:'NRG Stadium',city:'Houston'},
+  {id:34,date:'2026-06-20',etH:16,etM:0,home:'Germany',away:"Côte d'Ivoire",group:'E',stage:'group',venue:'BMO Field',city:'Toronto'},
+  {id:35,date:'2026-06-20',etH:20,etM:0,home:'Ecuador',away:'Curaçao',group:'E',stage:'group',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:36,date:'2026-06-21',etH:0,etM:0,home:'Tunisia',away:'Japan',group:'F',stage:'group',venue:'Estadio BBVA',city:'Monterrey'},
+  {id:37,date:'2026-06-21',etH:12,etM:0,home:'Spain',away:'Saudi Arabia',group:'H',stage:'group',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:38,date:'2026-06-21',etH:18,etM:0,home:'Uruguay',away:'Cabo Verde',group:'H',stage:'group',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:39,date:'2026-06-21',etH:15,etM:0,home:'Belgium',away:'IR Iran',group:'G',stage:'group',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:40,date:'2026-06-21',etH:21,etM:0,home:'New Zealand',away:'Egypt',group:'G',stage:'group',venue:'BC Place',city:'Vancouver'},
+  {id:41,date:'2026-06-22',etH:13,etM:0,home:'Argentina',away:'Austria',group:'J',stage:'group',venue:'AT&T Stadium',city:'Dallas'},
+  {id:42,date:'2026-06-22',etH:17,etM:0,home:'France',away:'Iraq',group:'I',stage:'group',venue:'Lincoln Financial Field',city:'Philadelphia'},
+  {id:43,date:'2026-06-22',etH:20,etM:0,home:'Norway',away:'Senegal',group:'I',stage:'group',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:44,date:'2026-06-22',etH:23,etM:0,home:'Jordan',away:'Algeria',group:'J',stage:'group',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:45,date:'2026-06-23',etH:13,etM:0,home:'Portugal',away:'Uzbekistan',group:'K',stage:'group',venue:'NRG Stadium',city:'Houston'},
+  {id:46,date:'2026-06-23',etH:16,etM:0,home:'England',away:'Ghana',group:'L',stage:'group',venue:'Gillette Stadium',city:'Boston'},
+  {id:47,date:'2026-06-23',etH:19,etM:0,home:'Panama',away:'Croatia',group:'L',stage:'group',venue:'BMO Field',city:'Toronto'},
+  {id:48,date:'2026-06-23',etH:22,etM:0,home:'Colombia',away:'Congo DR',group:'K',stage:'group',venue:'Estadio Guadalajara',city:'Guadalajara'},
+  {id:49,date:'2026-06-24',etH:15,etM:0,home:'Switzerland',away:'Canada',group:'B',stage:'group',venue:'BC Place',city:'Vancouver'},
+  {id:50,date:'2026-06-24',etH:15,etM:0,home:'Bosnia and Herzegovina',away:'Qatar',group:'B',stage:'group',venue:'Lumen Field',city:'Seattle'},
+  {id:51,date:'2026-06-24',etH:18,etM:0,home:'Scotland',away:'Brazil',group:'C',stage:'group',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:52,date:'2026-06-24',etH:18,etM:0,home:'Morocco',away:'Haiti',group:'C',stage:'group',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:53,date:'2026-06-24',etH:21,etM:0,home:'Czechia',away:'Mexico',group:'A',stage:'group',venue:"Estadio Azteca",city:'Mexico City'},
+  {id:54,date:'2026-06-24',etH:21,etM:0,home:'South Africa',away:'Korea Republic',group:'A',stage:'group',venue:'Estadio BBVA',city:'Monterrey'},
+  {id:55,date:'2026-06-25',etH:16,etM:0,home:'Curaçao',away:"Côte d'Ivoire",group:'E',stage:'group',venue:'Lincoln Financial Field',city:'Philadelphia'},
+  {id:56,date:'2026-06-25',etH:16,etM:0,home:'Ecuador',away:'Germany',group:'E',stage:'group',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:57,date:'2026-06-25',etH:19,etM:0,home:'Japan',away:'Sweden',group:'F',stage:'group',venue:'AT&T Stadium',city:'Dallas'},
+  {id:58,date:'2026-06-25',etH:19,etM:0,home:'Tunisia',away:'Netherlands',group:'F',stage:'group',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:59,date:'2026-06-25',etH:22,etM:0,home:'Türkiye',away:'USA',group:'D',stage:'group',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:60,date:'2026-06-25',etH:22,etM:0,home:'Paraguay',away:'Australia',group:'D',stage:'group',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:61,date:'2026-06-26',etH:15,etM:0,home:'Norway',away:'France',group:'I',stage:'group',venue:'Gillette Stadium',city:'Boston'},
+  {id:62,date:'2026-06-26',etH:15,etM:0,home:'Senegal',away:'Iraq',group:'I',stage:'group',venue:'BMO Field',city:'Toronto'},
+  {id:63,date:'2026-06-26',etH:20,etM:0,home:'Cabo Verde',away:'Saudi Arabia',group:'H',stage:'group',venue:'NRG Stadium',city:'Houston'},
+  {id:64,date:'2026-06-26',etH:20,etM:0,home:'Uruguay',away:'Spain',group:'H',stage:'group',venue:'Estadio Guadalajara',city:'Guadalajara'},
+  {id:65,date:'2026-06-26',etH:23,etM:0,home:'Egypt',away:'IR Iran',group:'G',stage:'group',venue:'Lumen Field',city:'Seattle'},
+  {id:66,date:'2026-06-26',etH:23,etM:0,home:'New Zealand',away:'Belgium',group:'G',stage:'group',venue:'BC Place',city:'Vancouver'},
+  {id:67,date:'2026-06-27',etH:17,etM:0,home:'Panama',away:'England',group:'L',stage:'group',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:68,date:'2026-06-27',etH:17,etM:0,home:'Croatia',away:'Ghana',group:'L',stage:'group',venue:'Lincoln Financial Field',city:'Philadelphia'},
+  {id:69,date:'2026-06-27',etH:19,etM:30,home:'Colombia',away:'Portugal',group:'K',stage:'group',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:70,date:'2026-06-27',etH:19,etM:30,home:'Congo DR',away:'Uzbekistan',group:'K',stage:'group',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:71,date:'2026-06-27',etH:22,etM:0,home:'Algeria',away:'Austria',group:'J',stage:'group',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:72,date:'2026-06-27',etH:22,etM:0,home:'Jordan',away:'Argentina',group:'J',stage:'group',venue:'AT&T Stadium',city:'Dallas'},
+  // R32
+  {id:73,date:'2026-06-28',etH:15,etM:0,home:'Runner-up A',away:'Runner-up B',group:'R32',stage:'r32',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:74,date:'2026-06-29',etH:16,etM:30,home:'Winner E',away:'3rd A/B/C/D',group:'R32',stage:'r32',venue:'Gillette Stadium',city:'Boston'},
+  {id:75,date:'2026-06-29',etH:13,etM:0,home:'Winner C',away:'Runner-up F',group:'R32',stage:'r32',venue:'NRG Stadium',city:'Houston'},
+  {id:76,date:'2026-06-29',etH:21,etM:0,home:'Winner F',away:'Runner-up C',group:'R32',stage:'r32',venue:'Estadio BBVA',city:'Monterrey'},
+  {id:77,date:'2026-06-30',etH:17,etM:0,home:'Winner I',away:'3rd C/D/F/G',group:'R32',stage:'r32',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:78,date:'2026-06-30',etH:13,etM:0,home:'Runner-up E',away:'Runner-up I',group:'R32',stage:'r32',venue:'AT&T Stadium',city:'Dallas'},
+  {id:79,date:'2026-06-30',etH:21,etM:0,home:'Winner A',away:'3rd C/E/F/H',group:'R32',stage:'r32',venue:'Estadio Azteca',city:'Mexico City'},
+  {id:80,date:'2026-07-01',etH:12,etM:0,home:'Winner L',away:'3rd E/H/I/J',group:'R32',stage:'r32',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  {id:81,date:'2026-07-01',etH:20,etM:0,home:'Winner D',away:'3rd B/E/F/I',group:'R32',stage:'r32',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:82,date:'2026-07-01',etH:16,etM:0,home:'Winner G',away:'3rd A/E/H/I',group:'R32',stage:'r32',venue:'Lumen Field',city:'Seattle'},
+  {id:83,date:'2026-07-02',etH:19,etM:0,home:'Runner-up K',away:'Runner-up L',group:'R32',stage:'r32',venue:'BMO Field',city:'Toronto'},
+  {id:84,date:'2026-07-02',etH:15,etM:0,home:'Winner H',away:'Runner-up J',group:'R32',stage:'r32',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:85,date:'2026-07-02',etH:23,etM:0,home:'Winner B',away:'3rd E/F/G/I',group:'R32',stage:'r32',venue:'BC Place',city:'Vancouver'},
+  {id:86,date:'2026-07-03',etH:18,etM:0,home:'Winner J',away:'Runner-up H',group:'R32',stage:'r32',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:87,date:'2026-07-03',etH:21,etM:30,home:'Winner K',away:'3rd D/E/I/J',group:'R32',stage:'r32',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:88,date:'2026-07-03',etH:14,etM:0,home:'Runner-up D',away:'Runner-up G',group:'R32',stage:'r32',venue:'AT&T Stadium',city:'Dallas'},
+  // R16
+  {id:89,date:'2026-07-04',etH:13,etM:0,home:'Winner M73',away:'Winner M75',group:'R16',stage:'r16',venue:'NRG Stadium',city:'Houston'},
+  {id:90,date:'2026-07-04',etH:20,etM:0,home:'Winner M74',away:'Winner M76',group:'R16',stage:'r16',venue:'MetLife Stadium',city:'New York/NJ'},
+  {id:91,date:'2026-07-05',etH:13,etM:0,home:'Winner M77',away:'Winner M79',group:'R16',stage:'r16',venue:'Arrowhead Stadium',city:'Kansas City'},
+  {id:92,date:'2026-07-05',etH:20,etM:0,home:'Winner M78',away:'Winner M80',group:'R16',stage:'r16',venue:'Estadio Azteca',city:'Mexico City'},
+  {id:93,date:'2026-07-06',etH:13,etM:0,home:'Winner M81',away:'Winner M83',group:'R16',stage:'r16',venue:'AT&T Stadium',city:'Dallas'},
+  {id:94,date:'2026-07-06',etH:20,etM:0,home:'Winner M82',away:'Winner M84',group:'R16',stage:'r16',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:95,date:'2026-07-07',etH:13,etM:0,home:'Winner M85',away:'Winner M87',group:'R16',stage:'r16',venue:"Levi's Stadium",city:'San Francisco'},
+  {id:96,date:'2026-07-07',etH:20,etM:0,home:'Winner M86',away:'Winner M88',group:'R16',stage:'r16',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  // QF
+  {id:97,date:'2026-07-09',etH:16,etM:0,home:'QF Winner 1',away:'QF Winner 2',group:'QF',stage:'qf',venue:'Gillette Stadium',city:'Boston'},
+  {id:98,date:'2026-07-10',etH:15,etM:0,home:'QF Winner 3',away:'QF Winner 4',group:'QF',stage:'qf',venue:'SoFi Stadium',city:'Los Angeles'},
+  {id:99,date:'2026-07-11',etH:17,etM:0,home:'QF Winner 5',away:'QF Winner 6',group:'QF',stage:'qf',venue:'Hard Rock Stadium',city:'Miami'},
+  {id:100,date:'2026-07-11',etH:21,etM:0,home:'QF Winner 7',away:'QF Winner 8',group:'QF',stage:'qf',venue:'Arrowhead Stadium',city:'Kansas City'},
+  // SF
+  {id:101,date:'2026-07-14',etH:15,etM:0,home:'SF1',away:'SF2',group:'SF',stage:'sf',venue:'AT&T Stadium',city:'Dallas'},
+  {id:102,date:'2026-07-15',etH:15,etM:0,home:'SF3',away:'SF4',group:'SF',stage:'sf',venue:'Mercedes-Benz Stadium',city:'Atlanta'},
+  // 3rd
+  {id:103,date:'2026-07-18',etH:17,etM:0,home:'3rd Place',away:'3rd Place',group:'3RD',stage:'final',venue:'Hard Rock Stadium',city:'Miami'},
+  // FINAL
+  {id:104,date:'2026-07-19',etH:15,etM:0,home:'🏆 Champion',away:'🥈 Runner-Up',group:'FINAL',stage:'final',venue:'MetLife Stadium',city:'New York/NJ'},
+];
+
+// =============================================
+// STATE
+// =============================================
+let favMatches = JSON.parse(localStorage.getItem('wc26-fav') || '[]');
+let favTeams   = JSON.parse(localStorage.getItem('wc26-favt') || '[]');
+// apiKey no longer used — replaced by worldcup26.ir auto-auth
+let liveScores = {};
+let curStage   = 'all';
+let curSearch  = '';
+
+// =============================================
+// UTILS
+// =============================================
+// =============================================
+// TIMEZONE DATA
+// =============================================
+const TIMEZONES = [
+  // Asia
+  {flag:'🇮🇳',name:'India',short:'IST',tz:'Asia/Kolkata',region:'Asia'},
+  {flag:'🇵🇰',name:'Pakistan',short:'PKT',tz:'Asia/Karachi',region:'Asia'},
+  {flag:'🇧🇩',name:'Bangladesh',short:'BST',tz:'Asia/Dhaka',region:'Asia'},
+  {flag:'🇱🇰',name:'Sri Lanka',short:'SLST',tz:'Asia/Colombo',region:'Asia'},
+  {flag:'🇳🇵',name:'Nepal',short:'NPT',tz:'Asia/Kathmandu',region:'Asia'},
+  {flag:'🇦🇫',name:'Afghanistan',short:'AFT',tz:'Asia/Kabul',region:'Asia'},
+  {flag:'🇦🇪',name:'UAE / Dubai',short:'GST',tz:'Asia/Dubai',region:'Asia'},
+  {flag:'🇸🇦',name:'Saudi Arabia',short:'AST',tz:'Asia/Riyadh',region:'Asia'},
+  {flag:'🇶🇦',name:'Qatar',short:'QAT',tz:'Asia/Qatar',region:'Asia'},
+  {flag:'🇰🇼',name:'Kuwait',short:'KWT',tz:'Asia/Kuwait',region:'Asia'},
+  {flag:'🇮🇶',name:'Iraq',short:'AST',tz:'Asia/Baghdad',region:'Asia'},
+  {flag:'🇮🇷',name:'Iran',short:'IRST',tz:'Asia/Tehran',region:'Asia'},
+  {flag:'🇮🇱',name:'Israel',short:'IDT',tz:'Asia/Jerusalem',region:'Asia'},
+  {flag:'🇹🇷',name:'Turkey',short:'TRT',tz:'Europe/Istanbul',region:'Asia'},
+  {flag:'🇯🇵',name:'Japan',short:'JST',tz:'Asia/Tokyo',region:'Asia'},
+  {flag:'🇨🇳',name:'China',short:'CST',tz:'Asia/Shanghai',region:'Asia'},
+  {flag:'🇰🇷',name:'South Korea',short:'KST',tz:'Asia/Seoul',region:'Asia'},
+  {flag:'🇸🇬',name:'Singapore',short:'SGT',tz:'Asia/Singapore',region:'Asia'},
+  {flag:'🇲🇾',name:'Malaysia',short:'MYT',tz:'Asia/Kuala_Lumpur',region:'Asia'},
+  {flag:'🇮🇩',name:'Indonesia (Jakarta)',short:'WIB',tz:'Asia/Jakarta',region:'Asia'},
+  {flag:'🇵🇭',name:'Philippines',short:'PHT',tz:'Asia/Manila',region:'Asia'},
+  {flag:'🇹🇭',name:'Thailand',short:'ICT',tz:'Asia/Bangkok',region:'Asia'},
+  {flag:'🇻🇳',name:'Vietnam',short:'ICT',tz:'Asia/Ho_Chi_Minh',region:'Asia'},
+  {flag:'🇭🇰',name:'Hong Kong',short:'HKT',tz:'Asia/Hong_Kong',region:'Asia'},
+  // Europe
+  {flag:'🇬🇧',name:'UK (London)',short:'BST',tz:'Europe/London',region:'Europe'},
+  {flag:'🇩🇪',name:'Germany',short:'CEST',tz:'Europe/Berlin',region:'Europe'},
+  {flag:'🇫🇷',name:'France',short:'CEST',tz:'Europe/Paris',region:'Europe'},
+  {flag:'🇪🇸',name:'Spain',short:'CEST',tz:'Europe/Madrid',region:'Europe'},
+  {flag:'🇵🇹',name:'Portugal',short:'WEST',tz:'Europe/Lisbon',region:'Europe'},
+  {flag:'🇮🇹',name:'Italy',short:'CEST',tz:'Europe/Rome',region:'Europe'},
+  {flag:'🇳🇱',name:'Netherlands',short:'CEST',tz:'Europe/Amsterdam',region:'Europe'},
+  {flag:'🇧🇪',name:'Belgium',short:'CEST',tz:'Europe/Brussels',region:'Europe'},
+  {flag:'🇨🇭',name:'Switzerland',short:'CEST',tz:'Europe/Zurich',region:'Europe'},
+  {flag:'🇸🇪',name:'Sweden',short:'CEST',tz:'Europe/Stockholm',region:'Europe'},
+  {flag:'🇳🇴',name:'Norway',short:'CEST',tz:'Europe/Oslo',region:'Europe'},
+  {flag:'🇵🇱',name:'Poland',short:'CEST',tz:'Europe/Warsaw',region:'Europe'},
+  {flag:'🇷🇺',name:'Russia (Moscow)',short:'MSK',tz:'Europe/Moscow',region:'Europe'},
+  {flag:'🇺🇦',name:'Ukraine',short:'EET',tz:'Europe/Kiev',region:'Europe'},
+  {flag:'🇬🇷',name:'Greece',short:'EEST',tz:'Europe/Athens',region:'Europe'},
+  {flag:'🇷🇴',name:'Romania',short:'EEST',tz:'Europe/Bucharest',region:'Europe'},
+  {flag:'🇭🇷',name:'Croatia',short:'CEST',tz:'Europe/Zagreb',region:'Europe'},
+  // Americas
+  {flag:'🇺🇸',name:'USA (New York)',short:'EDT',tz:'America/New_York',region:'Americas'},
+  {flag:'🇺🇸',name:'USA (Chicago)',short:'CDT',tz:'America/Chicago',region:'Americas'},
+  {flag:'🇺🇸',name:'USA (Denver)',short:'MDT',tz:'America/Denver',region:'Americas'},
+  {flag:'🇺🇸',name:'USA (Los Angeles)',short:'PDT',tz:'America/Los_Angeles',region:'Americas'},
+  {flag:'🇨🇦',name:'Canada (Toronto)',short:'EDT',tz:'America/Toronto',region:'Americas'},
+  {flag:'🇨🇦',name:'Canada (Vancouver)',short:'PDT',tz:'America/Vancouver',region:'Americas'},
+  {flag:'🇲🇽',name:'Mexico City',short:'CST',tz:'America/Mexico_City',region:'Americas'},
+  {flag:'🇧🇷',name:'Brazil (São Paulo)',short:'BRT',tz:'America/Sao_Paulo',region:'Americas'},
+  {flag:'🇦🇷',name:'Argentina',short:'ART',tz:'America/Argentina/Buenos_Aires',region:'Americas'},
+  {flag:'🇨🇴',name:'Colombia',short:'COT',tz:'America/Bogota',region:'Americas'},
+  {flag:'🇨🇱',name:'Chile',short:'CLT',tz:'America/Santiago',region:'Americas'},
+  {flag:'🇵🇪',name:'Peru',short:'PET',tz:'America/Lima',region:'Americas'},
+  {flag:'🇺🇾',name:'Uruguay',short:'UYT',tz:'America/Montevideo',region:'Americas'},
+  // Africa
+  {flag:'🇿🇦',name:'South Africa',short:'SAST',tz:'Africa/Johannesburg',region:'Africa'},
+  {flag:'🇳🇬',name:'Nigeria',short:'WAT',tz:'Africa/Lagos',region:'Africa'},
+  {flag:'🇪🇬',name:'Egypt',short:'EET',tz:'Africa/Cairo',region:'Africa'},
+  {flag:'🇰🇪',name:'Kenya',short:'EAT',tz:'Africa/Nairobi',region:'Africa'},
+  {flag:'🇲🇦',name:'Morocco',short:'WET',tz:'Africa/Casablanca',region:'Africa'},
+  {flag:'🇬🇭',name:'Ghana',short:'GMT',tz:'Africa/Accra',region:'Africa'},
+  {flag:'🇸🇳',name:'Senegal',short:'GMT',tz:'Africa/Dakar',region:'Africa'},
+  {flag:'🇪🇹',name:'Ethiopia',short:'EAT',tz:'Africa/Addis_Ababa',region:'Africa'},
+  // Oceania
+  {flag:'🇦🇺',name:'Australia (Sydney)',short:'AEST',tz:'Australia/Sydney',region:'Oceania'},
+  {flag:'🇦🇺',name:'Australia (Melbourne)',short:'AEST',tz:'Australia/Melbourne',region:'Oceania'},
+  {flag:'🇦🇺',name:'Australia (Perth)',short:'AWST',tz:'Australia/Perth',region:'Oceania'},
+  {flag:'🇳🇿',name:'New Zealand',short:'NZST',tz:'Pacific/Auckland',region:'Oceania'},
+];
+
+let curTZ = TIMEZONES.find(t=>t.tz==='Asia/Kolkata'); // default IST
+
+// =============================================
+// TIME UTILS (timezone-aware)
+// =============================================
+function matchUTCDate(date, h, m) {
+  return new Date(`${date}T${pad(h)}:${pad(m)}:00-04:00`);
+}
+function formatInTZ(utcDate, tzStr) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: tzStr, hour:'numeric', minute:'2-digit', hour12:true
+    });
+    return fmt.format(utcDate);
+  } catch(e){ return '--:--'; }
+}
+function formatDateInTZ(utcDate, tzStr) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: tzStr, weekday:'short', day:'numeric', month:'short'
+    });
+    const parts = fmt.formatToParts(utcDate);
+    const get = t => parts.find(p=>p.type===t)?.value||'';
+    return `${get('weekday')} ${get('day')} ${get('month')}`;
+  } catch(e){ return '--'; }
+}
+function etToIST(date, h, m) {
+  return formatInTZ(matchUTCDate(date,h,m), curTZ.tz);
+}
+function etToISTDate(date, h, m) {
+  return formatDateInTZ(matchUTCDate(date,h,m), curTZ.tz);
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+function isPast(m){ return new Date(`${m.date}T${pad(m.etH)}:${pad(m.etM)}:00-04:00`) < new Date(); }
+function isLive(m){
+  const s = new Date(`${m.date}T${pad(m.etH)}:${pad(m.etM)}:00-04:00`);
+  const now = new Date();
+  return s <= now && now <= new Date(s.getTime() + 115*60000);
+}
+function saveState(){
+  localStorage.setItem('wc26-fav', JSON.stringify(favMatches));
+  localStorage.setItem('wc26-favt', JSON.stringify(favTeams));
+}
+function toast(t, m){
+  document.getElementById('toast-t').textContent = t;
+  document.getElementById('toast-m').textContent = m;
+  const el = document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2800);
+}
+function pillClass(m){
+  if(m.stage==='group') return 'gp';
+  if(m.stage==='final') return 'fin';
+  return 'ko';
+}
+function pillLabel(m){
+  const map={group:`Group ${m.group}`,r32:'Round of 32',r16:'Round of 16',qf:'Quarterfinal',sf:'Semifinal'};
+  if(m.stage==='final') return m.group==='FINAL'?'🏆 FINAL':'3rd Place';
+  return map[m.stage]||m.group;
+}
+
+// =============================================
+// CARD
+// =============================================
+function buildCard(m){
+  const ist = etToIST(m.date, m.etH, m.etM);
+  const isFav = favMatches.includes(m.id);
+  const past = isPast(m) && !isLive(m);
+  const live = isLive(m);
+  const hf = FLAGS[m.home]||'🏳';
+  const af = FLAGS[m.away]||'🏳';
+  const sc = liveScores[m.id];
+  const scoreHTML = (live || (past && sc)) && sc
+    ? `<div class="score-row"><span class="score-num">${sc.h}</span><span class="score-sep">:</span><span class="score-num">${sc.a}</span></div>`
+    : '';
+  return `
+    <div class="match-card${isFav?' fav':''}${past?' past':''}" onclick="openModal(${m.id})">
+      <div class="card-top">
+        <span class="group-pill ${pillClass(m)}">${pillLabel(m)}</span>
+        <div class="card-actions">
+          ${live?'<span class="live-pill"><span class="live-dot"></span>LIVE</span>':''}
+          <button class="fav-btn${isFav?' on':''}" onclick="toggleFav(event,${m.id})" title="Favorite">⭐</button>
+        </div>
+      </div>
+      <div class="teams-row">
+        <div class="team home"><span class="team-flag">${hf}</span><span class="team-name">${m.home}</span></div>
+        <span class="vs">VS</span>
+        <div class="team away"><span class="team-flag">${af}</span><span class="team-name">${m.away}</span></div>
+      </div>
+      ${scoreHTML}
+      <div class="card-bottom">
+        <div class="ist-wrap"><div class="ist-time">${ist}</div><div class="ist-lbl">${curTZ.short}</div></div>
+        <div class="venue-wrap"><strong>${m.venue}</strong>${m.city}</div>
+      </div>
+    </div>`;
+}
+
+// =============================================
+// SCHEDULE
+// =============================================
+function renderSchedule(){
+  const body = document.getElementById('schedule-body');
+  const noRes = document.getElementById('no-res');
+  let list = MATCHES.filter(m=>{
+    if(curStage!=='all' && m.stage!==curStage) return false;
+    if(curSearch){
+      const q=curSearch.toLowerCase();
+      return m.home.toLowerCase().includes(q)||m.away.toLowerCase().includes(q)||m.city.toLowerCase().includes(q)||m.venue.toLowerCase().includes(q);
+    }
+    return true;
+  });
+  if(!list.length){ body.innerHTML=''; noRes.style.display='block'; return; }
+  noRes.style.display='none';
+  const byDate={};
+  list.forEach(m=>{ const d=etToISTDate(m.date,m.etH,m.etM); (byDate[d]||(byDate[d]=[])).push(m); });
+  const stageNames={group:'Group Stage',r32:'Round of 32',r16:'Round of 16',qf:'Quarterfinals',sf:'Semifinals',final:'Final'};
+  let html='';
+  for(const [d, ms] of Object.entries(byDate)){
+    const parts=d.split(' ');
+    const stages=[...new Set(ms.map(m=>stageNames[m.stage]))].join(' · ');
+    html+=`<div class="day-sec">
+      <div class="day-hd">
+        <div class="day-num">${parts[1]}</div>
+        <div class="day-info"><div class="day-name">${parts[0]}, ${parts[1]} ${parts[2]} 2026</div><div class="day-stage">${stages}</div></div>
+        <div class="day-count">${ms.length} Match${ms.length>1?'es':''}</div>
+      </div>
+      <div class="matches-grid">${ms.map(buildCard).join('')}</div>
+    </div>`;
+  }
+  body.innerHTML=html;
+}
+
+function setStage(s, btn){
+  curStage=s;
+  document.querySelectorAll('.stage-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule();
+}
+function onSearch(v){ curSearch=v; renderSchedule(); }
+
+// =============================================
+// GROUPS
+// =============================================
+function renderGroups(){
+  let html='';
+  for(const [k,teams] of Object.entries(GROUPS)){
+    html+=`<div class="group-card"><div class="group-card-hd">Group ${k}</div>`;
+    teams.forEach(t=>{
+      const on=favTeams.includes(t.n);
+      html+=`<div class="group-row" onclick="searchTeam('${t.n}')">
+        <span class="group-flag">${t.f}</span>
+        <span class="group-tname">${t.n}</span>
+        <button class="group-fav-btn${on?' on':''}" onclick="toggleFavTeam(event,'${t.n}')" title="Follow">⭐</button>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+  document.getElementById('groups-body').innerHTML=html;
+}
+
+function toggleFavTeam(e, name){
+  e.stopPropagation();
+  const i=favTeams.indexOf(name);
+  if(i===-1){favTeams.push(name);toast('Following',name);}
+  else{favTeams.splice(i,1);toast('Unfollowed',name);}
+  saveState(); renderGroups(); renderFavorites();
+}
+function searchTeam(n){
+  switchTab('schedule', document.querySelectorAll('.nav-tab')[0]);
+  document.getElementById('search-input').value=n; curSearch=n;
+  document.querySelectorAll('.stage-pill').forEach((b,i)=>b.classList.toggle('active',i===0));
+  curStage='all'; renderSchedule();
+  window.scrollTo({top:document.querySelector('.nav').offsetTop, behavior:'smooth'});
+}
+
+// =============================================
+// KNOCKOUT
+// =============================================
+function renderKnockout(){
+  const stages=['r32','r16','qf','sf','final'];
+  const names={r32:'Round of 32',r16:'Round of 16',qf:'Quarterfinals',sf:'Semifinals',final:'Final'};
+  let html='';
+  stages.forEach(s=>{
+    const ms=MATCHES.filter(m=>m.stage===s);
+    if(!ms.length) return;
+    html+=`<div class="day-sec">
+      <div class="sec-hd" style="margin-bottom:1rem">
+        <div class="sec-hd-title">${names[s]}</div>
+        <div class="sec-hd-line"></div>
+        <div class="sec-hd-count">${ms.length} Matches</div>
+      </div>
+      <div class="matches-grid">${ms.map(buildCard).join('')}</div>
+    </div>`;
+  });
+  document.getElementById('knockout-body').innerHTML=html;
+}
+
+// =============================================
+// FAVORITES
+// =============================================
+function renderFavorites(){
+  const favM = MATCHES.filter(m=>favMatches.includes(m.id));
+  const favT = MATCHES.filter(m=>favTeams.some(t=>m.home.includes(t)||m.away.includes(t)));
+  const combined=[...new Map([...favM,...favT].map(m=>[m.id,m])).values()].sort((a,b)=>a.id-b.id);
+  const body=document.getElementById('favorites-body');
+  if(!combined.length){
+    body.innerHTML=`<div class="fav-empty"><div class="fav-empty-ico">⭐</div><div class="fav-empty-t">No Favorites Yet</div><div>Star matches or follow teams from the Groups tab</div></div>`;
+    return;
+  }
+  body.innerHTML=`<div class="matches-grid">${combined.map(buildCard).join('')}</div>`;
+}
+
+// =============================================
+// MODAL + SQUADS
+// =============================================
+function openModal(id){
+  const m = MATCHES.find(x=>x.id===id);
+  if(!m) return;
+  document.getElementById('modal-title').textContent=`Match ${m.id} · ${pillLabel(m)}`;
+  const hf=FLAGS[m.home]||'🏳', af=FLAGS[m.away]||'🏳';
+  const sc=liveScores[id];
+  const live=isLive(m), past=isPast(m);
+  let scoreBlock='';
+  if((live||past) && sc) scoreBlock=`<div class="modal-live-score">${sc.h} : ${sc.a}</div>`;
+  else if(live) scoreBlock=`<div class="modal-live-score" style="color:var(--green2)">? : ?</div>`;
+
+  const ist=etToIST(m.date,m.etH,m.etM);
+  const istDate=etToISTDate(m.date,m.etH,m.etM);
+
+  document.getElementById('modal-body').innerHTML=`
+    <div class="modal-match-info">
+      <div class="modal-team"><div class="modal-flag">${hf}</div><div class="modal-tname">${m.home}</div></div>
+      ${scoreBlock||`<div class="modal-vs">VS</div>`}
+      <div class="modal-team"><div class="modal-flag">${af}</div><div class="modal-tname">${m.away}</div></div>
+    </div>
+    <div style="text-align:center;padding:10px 20px;border-bottom:1px solid var(--border);font-size:0.75rem;color:var(--muted2);">
+      📅 ${istDate} &nbsp;·&nbsp; ⏰ ${ist} ${curTZ.short} &nbsp;·&nbsp; 🏟️ ${m.venue}, ${m.city}
+    </div>
+    <div id="squad-area"><div class="spinner"><div class="spin"></div> Loading squads…</div></div>`;
+
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>loadSquad(m), 100);
+}
+
+function loadSquad(m){
+  const homeSquad = SQUADS[m.home] || getDefaultSquad(m.home);
+  const awaySquad = SQUADS[m.away] || getDefaultSquad(m.away);
+  const posLabels = {GK:'Goalkeeper',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
+  function buildSquadHTML(squad, teamName){
+    let html=`<div class="squad-title">${FLAGS[teamName]||'🏳'} ${teamName}</div>`;
+    for(const [pos,players] of Object.entries(squad)){
+      html+=`<div style="margin-bottom:1rem;">
+        <div style="font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">${posLabels[pos]}</div>
+        <div class="squad-grid">`;
+      players.forEach(p=>{
+        html+=`<div class="player-card">
+          <div class="player-pos ${pos.toLowerCase()}">${pos}</div>
+          <div class="player-num">#${p.no}</div>
+          <div class="player-name">${p.n}</div>
+          <div class="player-club">${p.c}</div>
+        </div>`;
+      });
+      html+=`</div></div>`;
+    }
+    return html;
+  }
+  document.getElementById('squad-area').innerHTML=`
+    <div class="squad-section">${buildSquadHTML(homeSquad, m.home)}</div>
+    <div style="height:1px;background:var(--border);margin:0 20px;"></div>
+    <div class="squad-section">${buildSquadHTML(awaySquad, m.away)}</div>`;
+}
+
+function closeModal(e){ if(e.target===document.getElementById('modal')) closeModalBtn(); }
+function closeModalBtn(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// =============================================
+// FAV MATCH
+// =============================================
+function toggleFav(e, id){
+  e.stopPropagation();
+  const m=MATCHES.find(x=>x.id===id);
+  const i=favMatches.indexOf(id);
+  if(i===-1){favMatches.push(id);toast('Added ⭐',`${m.home} vs ${m.away}`);}
+  else{favMatches.splice(i,1);toast('Removed',`${m.home} vs ${m.away}`);}
+  saveState(); renderSchedule(); renderFavorites();
+}
+
+// =============================================
+// TABS
+// =============================================
+function switchTab(tab, btn){
+  document.querySelectorAll('.tab-c').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('on');
+  if(btn) btn.classList.add('active');
+  if(tab==='favorites') renderFavorites();
+  if(tab==='knockout') renderKnockout();
+}
+
+// =============================================
+// LIVE SCORES — worldcup26.ir API (auto, no key needed)
+// =============================================
+const WC_API = 'https://worldcup26.ir';
+let wcToken = localStorage.getItem('wc26-token') || '';
+let liveScoreInterval = null;
+
+function toggleLiveDrawer(){
+  const drawer = document.getElementById('live-drawer');
+  const btn = document.getElementById('live-settings-btn');
+  drawer.classList.toggle('open');
+  btn.style.borderColor = drawer.classList.contains('open') ? 'var(--accent)' : '';
+  btn.style.color = drawer.classList.contains('open') ? 'var(--accent2)' : '';
+}
+
+function setLiveUI(status, sub, indicator=''){
+  const badge = document.getElementById('live-active-badge');
+  const sub_el = document.getElementById('live-drawer-sub');
+  const ind = document.getElementById('live-status-indicator');
+  const btn = document.getElementById('live-settings-btn');
+  if(status === 'active'){
+    btn.classList.add('has-key'); btn.textContent='📡'; btn.title='Live Scores Active';
+    badge.innerHTML='<span class="live-active-badge"><span class="live-dot"></span>LIVE</span>';
+  } else if(status === 'error'){
+    btn.classList.remove('has-key'); btn.textContent='⚙️'; btn.title='Live Score Settings';
+    badge.innerHTML='';
+  }
+  if(sub_el) sub_el.textContent = sub;
+  if(ind) ind.textContent = indicator;
+}
+
+async function wcRegisterAndLogin(){
+  // Generate a unique guest account per device
+  const uid = localStorage.getItem('wc26-uid') || ('guest_' + Math.random().toString(36).substr(2,10));
+  localStorage.setItem('wc26-uid', uid);
+  const email = uid + '@wc2026fan.app';
+  const password = 'Wc2026_' + uid;
+  // Try login first
+  try {
+    const loginRes = await fetch(`${WC_API}/auth/authenticate`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const loginData = await loginRes.json();
+    if(loginData.token){ return loginData.token; }
+  } catch(e){}
+  // Login failed — register new account
+  try {
+    const regRes = await fetch(`${WC_API}/auth/register`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name:'WC2026 Fan', email, password})
+    });
+    const regData = await regRes.json();
+    if(regData.token){ return regData.token; }
+  } catch(e){}
+  return null;
+}
+
+async function initLiveScores(){
+  setLiveUI('connecting', 'Connecting to live score server…');
+  // Use cached token or get a new one
+  if(!wcToken){
+    wcToken = await wcRegisterAndLogin();
+    if(wcToken) localStorage.setItem('wc26-token', wcToken);
+  }
+  if(!wcToken){
+    setLiveUI('error', 'Could not connect to live score server', '❌ Offline');
+    return;
+  }
+  setLiveUI('active', 'Live scores from worldcup26.ir · Updates every 60s', '✅ Connected');
+  fetchLiveScores();
+  if(liveScoreInterval) clearInterval(liveScoreInterval);
+  liveScoreInterval = setInterval(fetchLiveScores, 60000);
+}
+
+async function fetchLiveScores(){
+  if(!wcToken) return;
+  try {
+    // Fetch all matches with scores
+    const res = await fetch(`${WC_API}/get/games`, {
+      headers:{'Authorization': `Bearer ${wcToken}`}
+    });
+    if(res.status === 401){
+      // Token expired — re-auth
+      wcToken = ''; localStorage.removeItem('wc26-token');
+      wcToken = await wcRegisterAndLogin();
+      if(wcToken){ localStorage.setItem('wc26-token', wcToken); fetchLiveScores(); }
+      return;
+    }
+    const data = await res.json();
+    const games = Array.isArray(data) ? data : (data.data || data.games || []);
+    let updated = 0;
+    games.forEach(g => {
+      // Match by home/away team id or name
+      const match = MATCHES.find(m => {
+        const hid = String(g.home_team_id||''), aid = String(g.away_team_id||'');
+        const hname = (g.home_team||g.home_team_name||'').toLowerCase();
+        const aname = (g.away_team||g.away_team_name||'').toLowerCase();
+        return (
+          (hname && (m.home.toLowerCase().includes(hname) || hname.includes(m.home.toLowerCase()))) &&
+          (aname && (m.away.toLowerCase().includes(aname) || aname.includes(m.away.toLowerCase())))
+        );
+      });
+      if(match && (g.home_score != null || g.away_score != null)){
+        const hs = g.home_score ?? g.home_goals ?? '-';
+        const as_ = g.away_score ?? g.away_goals ?? '-';
+        liveScores[match.id] = {h: hs, a: as_};
+        updated++;
+      }
+    });
+    // Update last sync time
+    const now = new Date();
+    document.getElementById('live-status-indicator').textContent =
+      `✅ Synced ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+    if(updated > 0) renderSchedule();
+  } catch(err){
+    console.log('Live score fetch failed:', err);
+    document.getElementById('live-status-indicator').textContent = '⚠️ Sync failed';
+  }
+}
+
+// =============================================
+// TIMEZONE SELECTOR
+// =============================================
+function buildTzList(filter=''){
+  const q=filter.toLowerCase();
+  const regions=['Asia','Europe','Americas','Africa','Oceania'];
+  let html='';
+  regions.forEach(r=>{
+    const items=TIMEZONES.filter(t=>t.region===r&&(
+      !q||t.name.toLowerCase().includes(q)||t.short.toLowerCase().includes(q)||t.tz.toLowerCase().includes(q)
+    ));
+    if(!items.length) return;
+    html+=`<div class="tz-region">${r}</div>`;
+    items.forEach(t=>{
+      const sel=t.tz===curTZ.tz;
+      // Show current local time for this TZ
+      const now=new Date();
+      const localTime=formatInTZ(now, t.tz);
+      const offset=getOffset(t.tz);
+      html+=`<div class="tz-option${sel?' selected':''}" onclick="selectTZ('${t.tz}')">
+        <span class="tz-opt-flag">${t.flag}</span>
+        <div class="tz-opt-info">
+          <div class="tz-opt-name">${t.name}</div>
+          <div class="tz-opt-offset">${t.short} &nbsp;·&nbsp; ${offset} &nbsp;·&nbsp; Now: ${localTime}</div>
+        </div>
+        <span class="tz-opt-check">✓</span>
+      </div>`;
+    });
+  });
+  document.getElementById('tz-list').innerHTML=html||'<div style="padding:1rem;text-align:center;color:var(--muted);font-size:0.8rem;">No results</div>';
+}
+
+function getOffset(tzStr){
+  try{
+    const fmt=new Intl.DateTimeFormat('en',{timeZone:tzStr,timeZoneName:'shortOffset'});
+    const parts=fmt.formatToParts(new Date());
+    return parts.find(p=>p.type==='timeZoneName')?.value||'';
+  }catch(e){return '';}
+}
+
+function selectTZ(tzStr){
+  curTZ=TIMEZONES.find(t=>t.tz===tzStr)||curTZ;
+  localStorage.setItem('wc26-tz', tzStr);
+  // Update nav button
+  document.getElementById('tz-flag').textContent=curTZ.flag;
+  document.getElementById('tz-label').textContent=curTZ.short;
+  // Update hero eyebrow
+  document.getElementById('hero-eyebrow').textContent=`⚽ All Match Timings in ${curTZ.short} (${curTZ.name})`;
+  // Update footer
+  document.getElementById('tz-footer').textContent=`${curTZ.short} — ${curTZ.name} (${getOffset(curTZ.tz)})`;
+  closeTzDropdown();
+  buildTzList();
+  renderSchedule();
+  renderFavorites();
+  toast('Timezone Updated 🌍', `${curTZ.flag} ${curTZ.name} (${curTZ.short})`);
+}
+
+function toggleTzDropdown(){
+  const wrap=document.getElementById('tz-wrap');
+  const isOpen=wrap.classList.contains('open');
+  if(isOpen){ closeTzDropdown(); return; }
+  wrap.classList.add('open');
+  buildTzList();
+  setTimeout(()=>document.getElementById('tz-search').focus(), 100);
+}
+
+function closeTzDropdown(){
+  document.getElementById('tz-wrap').classList.remove('open');
+  document.getElementById('tz-search').value='';
+}
+
+function filterTz(v){ buildTzList(v); }
+
+// Close dropdown on outside click
+document.addEventListener('click', e=>{
+  if(!document.getElementById('tz-wrap').contains(e.target)) closeTzDropdown();
+});
+
+// =============================================
+// COUNTDOWN
+// =============================================
+function countdown(){
+  const target=new Date('2026-06-11T15:00:00-04:00');
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
+  document.getElementById('cd-d').textContent=pad(Math.floor(diff/86400000));
+  document.getElementById('cd-h').textContent=pad(Math.floor((diff%86400000)/3600000));
+  document.getElementById('cd-m').textContent=pad(Math.floor((diff%3600000)/60000));
+  document.getElementById('cd-s').textContent=pad(Math.floor((diff%60000)/1000));
+}
+
+// =============================================
+// INTRO
+// =============================================
+function skipIntro(){ clearTimeout(introTimer); showSite(); }
+function showSite(){
+  const intro=document.getElementById('intro');
+  const site=document.getElementById('site');
+  intro.style.opacity='0';
+  intro.style.transition='opacity 0.6s';
+  setTimeout(()=>{
+    intro.style.display='none';
+    site.style.display='block';
+    setTimeout(()=>site.classList.add('visible'),50);
+  },600);
+}
+
+// =============================================
+// INIT
+// =============================================
+const introTimer = setTimeout(showSite, 3200);
+
+// Load saved timezone
+const savedTZ = localStorage.getItem('wc26-tz');
+if(savedTZ){ const found=TIMEZONES.find(t=>t.tz===savedTZ); if(found){ curTZ=found; document.getElementById('tz-flag').textContent=curTZ.flag; document.getElementById('tz-label').textContent=curTZ.short; document.getElementById('hero-eyebrow').textContent=`⚽ All Match Timings in ${curTZ.short} (${curTZ.name})`; }}
+
+renderSchedule();
+renderGroups();
+countdown();
+setInterval(countdown,1000);
+// Auto-init live scores from worldcup26.ir (no key needed)
+initLiveScores();
+
+// ESC to close modal
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
