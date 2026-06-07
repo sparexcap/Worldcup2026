@@ -588,8 +588,38 @@ body{
 .tz-option.selected .tz-opt-check{opacity:1;}
 
 /* FOOTER */
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.72rem;color:var(--muted);letter-spacing:0.5px;line-height:1.8;}
-footer strong{color:var(--accent2);}
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  line-height: 1.8;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+}
+.footer-row span.dot-sep {
+  opacity: 0.4;
+}
+footer strong {
+  color: var(--accent2);
+}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
@@ -1799,9 +1829,24 @@ body.theme-light {
 </main>
 
 <footer>
-  <strong>FIFA World Cup 2026</strong> &nbsp;·&nbsp; Times shown in <span id="tz-footer">IST — India (UTC+5:30)</span><br>
-  June 11 – July 19, 2026 &nbsp;·&nbsp; USA, Canada & Mexico<br>
-  <span style="color:var(--muted)">Live scores powered by <strong style="color:var(--accent2)">worldcup26.ir</strong> — free &amp; automatic, no key needed</span>
+  <div class="footer-content">
+    <div class="footer-row">
+      <strong>FIFA World Cup 2026</strong>
+      <span class="dot-sep">·</span>
+      <span>Times shown in <span id="tz-footer">IST — India (UTC+5:30)</span></span>
+    </div>
+    <div class="footer-row" style="color: var(--muted2);">
+      <span>June 11 – July 19, 2026</span>
+      <span class="dot-sep">·</span>
+      <span>USA, Canada & Mexico</span>
+    </div>
+    <div style="font-size: 0.72rem; margin-top: 4px; color: var(--muted);">
+      Live scores powered by <strong style="color:var(--accent2)">worldcup26.ir</strong>
+    </div>
+    <div style="font-size: 0.7rem; margin-top: 4px; color: var(--muted2);">
+      Created by <a href="https://t.me/sreyassx" target="_blank" style="color: var(--accent2); text-decoration: none; font-weight: bold; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">@sparex</a>
+    </div>
+  </div>
 </footer>
 
 </div><!-- /site -->
